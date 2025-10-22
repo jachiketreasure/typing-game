@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css"
+      integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ="
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Speed Typer</title>
+  </head>
+  <body>
+    <button id="settings-btn" class="settings-btn">
+      <i class="fas fa-cog"></i>
+    </button>
+
+    <div id="settings" class="settings">
+      <form id="settings-form">
+        <div>
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div>
+          <label for="theme">Theme</label>
+          <select id="theme">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="neon">Neon</option>
+            <option value="retro">Retro</option>
+            <option value="space">Space</option>
+          </select>
+        </div>
+        <div>
+          <label for="wordCategory">Word Category</label>
+          <select id="wordCategory">
+            <option value="mixed">Mixed</option>
+            <option value="programming">Programming</option>
+            <option value="quotes">Quotes</option>
+            <option value="poetry">Poetry</option>
+            <option value="science">Science</option>
+          </select>
+        </div>
+        <div>
+          <label>
+            <input type="checkbox" id="soundEnabled" checked> Sound Effects
+          </label>
+        </div>
+      </form>
+    </div>
+
+    <div class="container">
+      <h2>🚀 Epic Speed Typer 🚀</h2>
+      <small>Type the following:</small>
+
+      <div class="word-display">
+        <h1 id="word"></h1>
+        <div id="word-progress" class="word-progress"></div>
+      </div>
+
+      <div class="typing-area">
+        <input
+          type="text"
+          id="text"
+          autocomplete="off"
+          placeholder="Type the word here..."
+          autofocus
+        />
+        <div id="typing-feedback" class="typing-feedback"></div>
+      </div>
+
+      <div class="stats-container">
+        <div class="stat">
+          <span class="stat-label">Time</span>
+          <span id="time" class="stat-value">10s</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span id="score" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Streak</span>
+          <span id="streak" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Accuracy</span>
+          <span id="accuracy" class="stat-value">100%</span>
+        </div>
+      </div>
+
+      <div class="power-ups">
+        <button id="time-freeze" class="power-up" disabled>⏰ Time Freeze</button>
+        <button id="double-points" class="power-up" disabled>💎 Double Points</button>
+        <button id="word-hint" class="power-up" disabled>💡 Hint</button>
+      </div>
+
+      <div class="game-controls">
+        <button id="pause-btn" class="control-btn pause-btn">⏸️ Pause</button>
+        <button id="stop-btn" class="control-btn stop-btn">⏹️ Stop</button>
+      </div>
+
+      <div class="achievements">
+        <div id="achievements-display" class="achievements-display"></div>
+      </div>
+
+      <div id="end-game-container" class="end-game-container"></div>
+    </div>
+
+    <!-- Pause/Stop Modal -->
+    <div id="pause-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-title">⏸️ Game Paused</h2>
+        </div>
+        <div class="modal-body">
+          <div class="pause-stats">
+            <div class="pause-stat">
+              <span class="stat-label">Current Score</span>
+              <span id="pause-score" class="stat-value">0</span>
+            </div>
+            <div class="pause-stat">
+              <span class="stat-label">Current Streak</span>
+              <span id="pause-streak" class="stat-value">0</span>
+            </div>
+            <div class="pause-stat">
+              <span class="stat-label">Time Remaining</span>
+              <span id="pause-time" class="stat-value">10s</span>
+            </div>
+            <div class="pause-stat">
+              <span class="stat-label">Accuracy</span>
+              <span id="pause-accuracy" class="stat-value">100%</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="resume-btn" class="modal-btn resume-btn">▶️ Resume</button>
+          <button id="restart-btn" class="modal-btn restart-btn">🔄 Restart</button>
+          <button id="quit-btn" class="modal-btn quit-btn">🚪 Quit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stop Confirmation Modal -->
+    <div id="stop-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>⏹️ Stop Game?</h2>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to stop the current game?</p>
+          <div class="stop-stats">
+            <div class="stop-stat">
+              <span class="stat-label">Final Score</span>
+              <span id="stop-score" class="stat-value">0</span>
+            </div>
+            <div class="stop-stat">
+              <span class="stat-label">Words Typed</span>
+              <span id="stop-words" class="stat-value">0</span>
+            </div>
+            <div class="stop-stat">
+              <span class="stat-label">Best Streak</span>
+              <span id="stop-streak" class="stat-value">0</span>
+            </div>
+            <div class="stop-stat">
+              <span class="stat-label">Accuracy</span>
+              <span id="stop-accuracy" class="stat-value">100%</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancel-stop-btn" class="modal-btn cancel-btn">❌ Cancel</button>
+          <button id="confirm-stop-btn" class="modal-btn confirm-btn">✅ Stop Game</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
